@@ -1,0 +1,441 @@
+};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/160dc06454597061e0c1e1c894aaae97/invoke.js"></script>
+<bottom: adsrun>
+<script type="text/javascript">
+    atOptions = {
+        'key' : '160dc06454597061e0c1e1c894aaae97',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+    };
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/160dc06454597061e0c1e1c894aaae97/invoke.js"></script>;
+`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spin & Win Guaranteed Prize</title>
+    <!-- Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <style>
+        /* Global Styles & Mobile-First Reset */
+        :root {
+            --primary-color: #ff416c; /* Bright Pink */
+            --secondary-color: #ff4b2b; /* Bright Red */
+            --background-dark: #0f002b; /* Deep Indigo */
+            --text-light: #ffffff;
+            --glowing-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff, 0 0 30px #ff00ff;
+            --neon-blue-glow: 0 0 5px #00FFFF, 0 0 10px #00FFFF, 0 0 15px #00FFFF;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, var(--background-dark), #1d005e);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden;
+            padding-bottom: 50px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 450px; /* Standard mobile width limit */
+            padding: 20px;
+            box-sizing: border-box;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        /* Heading */
+        h1 {
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #f7ff00, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+            font-weight: 900;
+        }
+
+        /* Wheel Area */
+        .wheel-container {
+            position: relative;
+            width: 90vmin; /* Responsive size */
+            height: 90vmin;
+            max-width: 300px;
+            max-height: 300px;
+            margin: 0 auto 40px;
+        }
+
+        #spinWheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            box-shadow: var(--glowing-shadow);
+            transition: transform 5s cubic-bezier(0.25, 0.1, 0.25, 1); /* Realistic easing (deceleration) */
+            will-change: transform;
+        }
+
+        /* Spinning Indicator (Optional: To show where it stops) */
+        .indicator {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 20px solid #ff0055;
+            z-index: 10;
+            filter: drop-shadow(0 0 5px #ff0055);
+        }
+
+        /* General Button Styling */
+        .btn {
+            padding: 15px 30px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: var(--neon-blue-glow);
+            color: var(--text-light);
+            background: linear-gradient(45deg, #00FFFF, #0077ff);
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #00FFFF, 0 0 25px #00FFFF, 0 0 35px #00FFFF;
+        }
+
+        .btn:active:not(:disabled) {
+            transform: scale(0.95);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Result/Form Section */
+        .result-section, .form-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            border: 2px solid #ff00ff;
+            box-shadow: var(--glowing-shadow);
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .result-section h2 {
+            font-size: 1.5em;
+            color: #00FFFF;
+            text-shadow: 0 0 5px #00FFFF;
+            margin-bottom: 15px;
+        }
+
+        .claim-message {
+            margin-top: 15px;
+            font-size: 1em;
+            line-height: 1.4;
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        input[type="text"], input[type="tel"] {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-top: 5px;
+            border: 2px solid #ff00ff;
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--text-light);
+            border-radius: 5px;
+            box-shadow: inset 0 0 5px #ff00ff;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus, input[type="tel"]:focus {
+            outline: none;
+            border-color: #00FFFF;
+            box-shadow: 0 0 8px #00FFFF, inset 0 0 5px #00FFFF;
+        }
+
+        /* WhatsApp Button Custom Glow */
+        #whatsappShareBtn {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            box-shadow: 0 0 10px #25D366, 0 0 20px #25D366;
+        }
+
+        #whatsappShareBtn:hover:not(:disabled) {
+            box-shadow: 0 0 15px #25D366, 0 0 25px #25D366, 0 0 35px #25D366;
+        }
+
+        /* Final Message */
+        #finalMessage {
+            color: #f7ff00;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 0, 0.1);
+            border-radius: 10px;
+            border: 2px solid #f7ff00;
+            display: none;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: var(--neon-blue-glow); }
+            50% { transform: scale(1.03); box-shadow: 0 0 15px #00FFFF, 0 0 25px #00FFFF; }
+            100% { transform: scale(1); box-shadow: var(--neon-blue-glow); }
+        }
+
+        #spinNowBtn {
+            animation: pulse 2s infinite;
+        }
+
+        /* Media Queries for extra mobile finesse */
+        @media (max-width: 380px) {
+            h1 {
+                font-size: 1.6em;
+            }
+            .btn {
+                padding: 12px 20px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <h1>Spin the Wheel & Win a Guaranteed Prize!</h1>
+
+        <!-- Spin Wheel Area -->
+        <div class="wheel-container">
+            <div class="indicator"></div>
+            <!-- The spin.jng image will be dynamically rotated -->
+            <img id="spinWheel" src="spin.jng" alt="Spin Wheel">
+        </div>
+
+        <!-- Spin Button -->
+        <button id="spinNowBtn" class="btn">Spin Now!</button>
+
+        <!-- Winning Message Section (Hidden by default) -->
+        <div id="resultSection" class="result-section">
+            <h2 id="winningMessage"></h2>
+            <p class="claim-message">
+                To claim your prize, share this exciting news with <strong>5 WhatsApp friends</strong>!
+            </p>
+            <!-- WhatsApp Share Button -->
+            <button id="whatsappShareBtn" class="btn">Share on WhatsApp</button>
+        </div>
+
+        <!-- Prize Claim Form (Hidden by default) -->
+        <div id="formSection" class="form-section">
+            <h2>Claim Your Prize!</h2>
+            <form id="claimForm">
+                <div class="form-group">
+                    <input type="text" id="nameInput" placeholder="Enter Your Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="mobileInput" placeholder="Enter Your Mobile Number (10 digits)" pattern="[0-9]{10}" required>
+                </div>
+                <button type="submit" id="submitBtn" class="btn">Submit Claim</button>
+            </form>
+        </div>
+
+        <!-- Final Submission Message (Hidden by default) -->
+        <div id="finalMessage"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const spinWheel = document.getElementById('spinWheel');
+            const spinNowBtn = document.getElementById('spinNowBtn');
+            const resultSection = document.getElementById('resultSection');
+            const winningMessage = document.getElementById('winningMessage');
+            const whatsappShareBtn = document.getElementById('whatsappShareBtn');
+            const formSection = document.getElementById('formSection');
+            const claimForm = document.getElementById('claimForm');
+            const finalMessage = document.getElementById('finalMessage');
+            const baseRotation = 1800; // 5 full spins (1800 degrees)
+
+            // Define Prizes and their corresponding target rotation angles (360 - center_of_segment)
+            // Segments are 45 degrees each.
+            // Prizes (7 real) + 1 Loss segment. We avoid the loss segment.
+            // Mapping: Better Luck Next Time is assumed to be the 1st segment (at 0 degrees rotation).
+            const prizes = [
+                { name: 'iPhone 14', angle: 292.5 },
+                { name: 'Samsung TV', angle: 247.5 },
+                { name: 'Speaker', angle: 202.5 },
+                { name: 'Air Pods', angle: 157.5 },
+                { name: 'Bike', angle: 112.5 },
+                { name: 'Smartwatch', angle: 67.5 },
+                { name: 'Cash Prize', angle: 22.5 }
+                // Note: The loss segment (337.5 degrees) is intentionally excluded.
+            ];
+
+            let isSpinning = false;
+            let currentRotation = 0;
+            let finalPrize = null;
+
+            // Confetti function
+            function shootConfetti() {
+                if (typeof confetti !== 'undefined') {
+                    confetti({
+                        particleCount: 150,
+                        spread: 120,
+                        origin: { y: 0.6 }
+                    });
+                }
+            }
+
+            // Step 1: Handle Spin
+            spinNowBtn.addEventListener('click', () => {
+                if (isSpinning) return;
+
+                isSpinning = true;
+                spinNowBtn.disabled = true;
+                resultSection.style.display = 'none';
+                formSection.style.display = 'none';
+                finalMessage.style.display = 'none';
+
+                // Randomly select one of the 7 real prizes
+                const winningPrizeIndex = Math.floor(Math.random() * prizes.length);
+                finalPrize = prizes[winningPrizeIndex];
+
+                // Calculate the total rotation
+                const totalRotation = baseRotation + finalPrize.angle;
+                
+                // Apply the rotation for the spin animation
+                // The currentRotation ensures the spin starts from the wheel's last position
+                const newRotation = currentRotation + totalRotation;
+                spinWheel.style.transform = `rotate(${newRotation}deg)`;
+
+                // Update currentRotation for the next spin (in case of re-spin logic, though not required here)
+                currentRotation = newRotation % 360; 
+
+                // Step 2: Winning Messages (after spin ends)
+                // The spin animation is 5s (defined in CSS transition)
+                setTimeout(() => {
+                    isSpinning = false;
+                    
+                    winningMessage.textContent = `Congratulations! You Won ${finalPrize.name}!`;
+                    resultSection.style.display = 'block';
+                    
+                    shootConfetti(); // Trigger celebration effect
+                }, 5000); // Wait for the CSS animation to complete (5 seconds)
+            });
+
+            // Step 3: Handle WhatsApp Share (Simulation)
+            whatsappShareBtn.addEventListener('click', () => {
+                const prizeText = finalPrize ? finalPrize.name : "a real prize";
+                const shareText = encodeURIComponent(`OMG! I just won a ${prizeText} on this spin and win page! Try your luck: [Your App Link Here]`);
+                const whatsappUrl = `whatsapp://send?text=${shareText}`;
+
+                // Open WhatsApp link
+                window.open(whatsappUrl, '_blank');
+                
+                // Simulate successful share and proceed to form after a short delay
+                whatsappShareBtn.disabled = true;
+                whatsappShareBtn.textContent = 'Shared! Proceeding...';
+
+                setTimeout(() => {
+                    resultSection.style.display = 'none';
+                    formSection.style.display = 'block';
+                    shootConfetti(); // Confetti for completing the share step
+                }, 1500); // 1.5 seconds delay to simulate successful return/action
+            });
+
+            // Step 4: Handle Prize Claim Form Submission
+            claimForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('nameInput').value;
+                const mobile = document.getElementById('mobileInput').value;
+
+                // Simple validation check (10 digits enforced by HTML pattern)
+                if (name && mobile.length === 10) {
+                    
+                    // Disable button and show loading/submitting state
+                    document.getElementById('submitBtn').disabled = true;
+                    document.getElementById('submitBtn').textContent = 'Submitting...';
+
+                    // Simulate API submission delay
+                    setTimeout(() => {
+                        formSection.style.display = 'none';
+                        
+                        // Display final success message
+                        finalMessage.innerHTML = `
+                            Your Prize Claim for the <strong>${finalPrize.name}</strong> has been Submitted Successfully, ${name}!
+                            <br><br>
+                            Congratulations again! You will be contacted on <strong>${mobile}</strong> soon.
+                        `;
+                        finalMessage.style.display = 'block';
+                        
+                        shootConfetti(); // Final confetti celebration
+                        
+                    }, 2000); // 2 seconds delay for submission simulation
+                } else {
+                    alert("Please enter a valid Name and a 10-digit Mobile Number.");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/160dc06454597061e0c1e1c894aaae97/invoke.js"></script>
+<bottom: adsrun>
+<script type="text/javascript">
+    atOptions = {
+        'key' : '160dc06454597061e0c1e1c894aaae97',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+    };
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/160dc06454597061e0c1e1c894aaae97/invoke.js"></script>;
+};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/160dc06454597061e0c1e1c894aaae97/invoke.js"></script>
+<bottom: adsrun>
+<script type="text/javascript">
+    atOptions = {
+        'key' : '160dc06454597061e0c1e1c894aaae97',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+    };
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/160dc06454597061e0c1e1c894aaae97/invoke.js"></script>;
